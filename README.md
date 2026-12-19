@@ -245,4 +245,4 @@ pip install -e ".[viz,dev]"       # everything
 
 ## License
 
-MIT License. Dataset license follows the terms provided on Kaggle.
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), copyright NorfBay LLC. Dataset license follows the terms provided on Kaggle.
