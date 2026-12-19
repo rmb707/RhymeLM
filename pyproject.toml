@@ -7,7 +7,7 @@ name = "rhymelm"
 version = "3.0.0"
 description = "Retrieval-augmented rap verse generation with FAISS + GPT-2 XL"
 readme = "README.md"
-license = {text = "MIT"}
+license = {text = "LicenseRef-MITNC-1.0"}
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.0",
