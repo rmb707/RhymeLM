@@ -19,6 +19,8 @@ import subprocess
 import time
 from pathlib import Path
 
+from rhymelm.ingest.slim_corpus import SYSTEM_PROMPT
+
 
 def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     print("+", " ".join(cmd), flush=True)
@@ -95,7 +97,7 @@ def main() -> None:
     proc = subprocess.run(
         [
             str(cli_bin), "-m", str(test_gguf),
-            "-sys", "You are Slim, a hip-hop lyricist trained to write original, tight 16-bar rap verses.",
+            "-sys", SYSTEM_PROMPT,
             "-p", 'Write a 16-bar rap verse titled "Night Shift".',
             "-n", "220", "--temp", "0.85", "--top-p", "0.92",
             "--reasoning", "off", "--reasoning-budget", "0",

@@ -65,7 +65,11 @@ def call_judge(judge: str, prompt_text: str) -> str:
     elif judge == "grok":
         cmd = ["grok", "-p", prompt_text, "--disable-web-search", "--output-format", "text"]
     elif judge in ("claude-sonnet-5-6", "claude-opus-5-6"):
-        cmd = ["claude", "-p", "--model", judge, "--tools", "", "--output-format", "text", prompt_text]
+        cmd = [
+            "claude", "-p", "--model", judge,
+            "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
+            "--tools", "", "--output-format", "text", prompt_text,
+        ]
     elif judge == "codex-gpt-6.1-sol":
         cmd = ["codex", "-a", "never", "exec", "--ephemeral", "-s", "read-only", "-m", "gpt-6.1-sol", "--skip-git-repo-check", prompt_text]
     else:

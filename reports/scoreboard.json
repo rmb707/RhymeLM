@@ -14,7 +14,7 @@
     },
     "codex-gpt-6.1-sol": {
       "cliche_4gram": 0.0038,
-      "cross_model_sim": 0.0022,
+      "cross_model_sim": 0.0024,
       "end_rhyme": 0.1375,
       "multi_rhyme": 0.1646,
       "lines": 16.0,
@@ -142,6 +142,18 @@
       "copy_span_max": 0,
       "distinct_2": 0.7362,
       "distinct_3": 0.9365,
+      "samples": 30
+    },
+    "slim-v2": {
+      "cliche_4gram": 0.0139,
+      "cross_model_sim": 0.0009,
+      "end_rhyme": 0.2565,
+      "multi_rhyme": 0.1217,
+      "lines": 16.0333,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.7469,
+      "distinct_3": 0.9421,
       "samples": 30
     }
   },

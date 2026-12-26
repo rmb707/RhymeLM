@@ -1,8 +1,8 @@
 """Slim CLI: generate 16-bar rap verses locally via llama.cpp GGUF or Hugging Face.
 
 Examples:
-    python -m rhymelm.cli.slim "Graveyard Shift" --gguf models/slim-v1-q4_k_m.gguf
-    python -m rhymelm.cli.slim "Paper Trail" --gguf models/slim-v1-q4_k_m.gguf --mode direct --score
+    python -m rhymelm.cli.slim "Graveyard Shift" --gguf checkpoints/slim-v2/slim-v2-qwen3-8b-q4_k_m.gguf
+    python -m rhymelm.cli.slim "Paper Trail" --gguf checkpoints/slim-v2/slim-v2-qwen3-8b-q4_k_m.gguf --mode direct --score
     python -m rhymelm.cli.slim "Cold Case" --hf checkpoints/slim/merged_bf16 --show-think
 """
 
@@ -222,9 +222,9 @@ def main() -> None:
         s = res["score"]
         print(
             f"\n--- slim metrics ({res['seconds']}s) ---\n"
-            f"bars={s.get('lines')}  multi2={s.get('rich_multi2')}  multi3={s.get('rich_multi3')}  "
-            f"cmu_multi={s.get('cmu_multi_rhyme')}  internal={s.get('internal_rhyme')}  "
-            f"med_syl={s.get('med_syllables')}  reward={s.get('reward')}",
+            f"bars={s.get('lines')}  end={s.get('cmu_end_rhyme')}  multi2={s.get('rich_multi2')}  "
+            f"multi3={s.get('rich_multi3')}  cmu_multi={s.get('cmu_multi_rhyme')}  internal={s.get('internal_rhyme')}  "
+            f"slop={s.get('slop_hits')}  tropes={s.get('trope_hits')}  med_syl={s.get('med_syllables')}  reward={s.get('reward')}",
             file=sys.stderr,
         )
 

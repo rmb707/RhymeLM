@@ -1,0 +1,87 @@
+{
+  "round": "r3",
+  "judges": [
+    "claude-sonnet-5-6",
+    "grok"
+  ],
+  "invalid_votes": 0,
+  "mean_rank": {
+    "originality": {
+      "codex-gpt-6.1-sol": 0.061,
+      "grok-4.7": 0.128,
+      "claude-opus-5.5": 0.311,
+      "slim-v2": 0.517,
+      "rhymelm-v3-guided32": 0.683,
+      "slim-v1-base": 0.883,
+      "slim-v1": 0.917
+    },
+    "craft": {
+      "claude-opus-5.5": 0.122,
+      "grok-4.7": 0.128,
+      "codex-gpt-6.1-sol": 0.25,
+      "slim-v1-base": 0.628,
+      "slim-v1": 0.647,
+      "slim-v2": 0.731,
+      "rhymelm-v3-guided32": 0.994
+    }
+  },
+  "first_place": {
+    "originality": {
+      "codex-gpt-6.1-sol": 40,
+      "grok-4.7": 19,
+      "claude-opus-5.5": 1
+    },
+    "craft": {
+      "grok-4.7": 27,
+      "claude-opus-5.5": 24,
+      "codex-gpt-6.1-sol": 9
+    }
+  },
+  "by_judge": {
+    "claude-sonnet-5-6": {
+      "originality": {
+        "codex-gpt-6.1-sol": 0.044,
+        "grok-4.7": 0.144,
+        "claude-opus-5.5": 0.311,
+        "slim-v2": 0.522,
+        "rhymelm-v3-guided32": 0.65,
+        "slim-v1-base": 0.889,
+        "slim-v1": 0.939
+      },
+      "craft": {
+        "codex-gpt-6.1-sol": 0.206,
+        "grok-4.7": 0.194,
+        "claude-opus-5.5": 0.1,
+        "slim-v1": 0.611,
+        "slim-v2": 0.794,
+        "slim-v1-base": 0.6,
+        "rhymelm-v3-guided32": 0.994
+      }
+    },
+    "grok": {
+      "originality": {
+        "codex-gpt-6.1-sol": 0.078,
+        "grok-4.7": 0.111,
+        "claude-opus-5.5": 0.311,
+        "slim-v2": 0.511,
+        "rhymelm-v3-guided32": 0.717,
+        "slim-v1": 0.894,
+        "slim-v1-base": 0.878
+      },
+      "craft": {
+        "grok-4.7": 0.061,
+        "claude-opus-5.5": 0.144,
+        "codex-gpt-6.1-sol": 0.294,
+        "slim-v1": 0.683,
+        "slim-v2": 0.667,
+        "rhymelm-v3-guided32": 0.994,
+        "slim-v1-base": 0.656
+      }
+    }
+  },
+  "pairwise_agreement": {
+    "originality": 0.925,
+    "craft": 0.884
+  },
+  "note": "mean_rank: 0 = always best, 1 = always worst. Judges are blind to system names."
+}

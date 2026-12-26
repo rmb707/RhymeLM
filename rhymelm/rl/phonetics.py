@@ -187,7 +187,40 @@ AI_SLOP_PHRASES = (
     "bleed passion",
     "crown i wear",
     "flame in the silence",
+    "heartbeat syncs",
+    "heartbeat sync",
+    "step in the booth",
+    "cold steel",
+    "mind sharp as",
+    "every line a",
+    "every bar a",
+    "every word a",
+    "every breath a",
+    "no mercy",
+    "no time for doubt",
+    "no time for pity",
+    "no time for pause",
+    "the beat drops",
+    "rap's a weapon",
+    "rap's the weapon",
+    "spit these bars",
+    "drop these bars",
+    "king of the",
+    "king of this",
+    "walls whisper",
+    "whisper secrets",
 )
+
+# Overused abstract AI-rap cliché nouns/verbs; >2 in one 16-bar verse signals generic rap-bot voice.
+RAP_BOT_TROPES = {
+    "shadows", "shadow", "silence", "echoes", "echo", "crown", "throne",
+    "blade", "sword", "empire", "empires", "legacy", "sirens", "siren",
+    "mercy", "veins", "ashes", "demons", "demon", "ghosts", "ghost",
+    "warrior", "warriors", "soldier", "soldiers", "wicked", "grind", "hustle",
+    "destiny", "venom", "poison", "flames", "flame", "darkness", "abyss",
+    "void", "spittin", "spitting", "mic", "bars", "flow", "rhymes", "rhyme",
+    "booth", "weapon", "bullet", "bullets", "chains", "scars", "scar",
+}
 
 STOP_WORDS = {
     "a", "an", "the", "and", "or", "but", "if", "of", "to", "in", "on", "at",
@@ -514,6 +547,9 @@ def analyze_verse(
 
     low_text = text.lower()
     slop_hits = sum(1 for p in AI_SLOP_PHRASES if p in low_text)
+    trope_hits = sum(1 for w in ws if w.strip("'") in RAP_BOT_TROPES)
+    end_words = [s["end_word"] for s in sigs if s["end_word"]]
+    end_word_dups = len(end_words) - len(set(end_words))
 
     # Privacy / memorization shield
     copy_span = longest_copy_span(ws, priv8, priv_docs) if (priv8 and priv_docs) else 0
@@ -613,11 +649,15 @@ def analyze_verse(
     max_opener_rep = max(openers.values(), default=0)
     opener_pen = 0.14 * max(0, max_opener_rep - 3)
 
-    # Freshness / voice hygiene
+    # Freshness / voice hygiene (penalize AI rap slop, generic rap-bot trope saturation, and repeated end words)
+    trope_pen = 0.14 * max(0, trope_hits - 2)
+    end_dup_pen = 0.18 * max(0, end_word_dups - 1)
     fresh_score = (
         0.35 * min(1.0, (distinct_3 - 0.82) / 0.15)
         - 3.5 * cliche_4
         - 0.35 * slop_hits
+        - trope_pen
+        - end_dup_pen
         - 0.15 * uhm_count
         - 0.10 * space_punct
         - opener_pen
@@ -646,6 +686,8 @@ def analyze_verse(
         "distinct_3": round(distinct_3, 4),
         "cliche_4gram": round(cliche_4, 4),
         "slop_hits": slop_hits,
+        "trope_hits": trope_hits,
+        "end_word_dups": end_word_dups,
         "copy_span": copy_span,
         "priv_name_hits": priv_name_hits,
     }

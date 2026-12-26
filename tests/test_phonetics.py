@@ -131,3 +131,29 @@ def test_extract_rhyme_blueprint_deterministic(cmu):
     assert "Structure: 16 bars" in bp
     assert "Multi-vowel chains:" in bp
     assert "bars 1-4:" in bp
+
+
+def test_trope_saturation_penalizes_generic_rap_bot(cmu):
+    good = analyze_verse(GOOD_MULTI_VERSE, cmu, prompt_title="Overtime")
+    assert good["trope_hits"] <= 1
+    generic = "\n".join([
+        "Shadows in the silence while the sirens scream loud",
+        "Crown upon my throne above a wicked dark cloud",
+        "Blade inside my veins with the ashes on my soul",
+        "Legacy of fire while the echoes take control",
+        "Demons in the darkness while the soldiers march tight",
+        "Grind inside the empire with the weapon in sight",
+        "Chains around the ghost when the mercy runs dry",
+        "Venom on the mic with the battle cry high",
+        "Shadows in the void where the bullets hit stone",
+        "Scars upon the warrior standin' all alone",
+        "Flames inside my flow when the hustle gets cold",
+        "Darkness in the booth with a destiny bold",
+        "Silence in the shadows when the thunder breaks loose",
+        "Echoes of the crown while the chains feel loose",
+        "Soldiers in the ashes with the venom and flame",
+        "King of this empire remember the name",
+    ])
+    res = analyze_verse(generic, cmu, prompt_title="Overtime")
+    assert res["trope_hits"] >= 15
+    assert good["reward"] > res["reward"] + 1.5

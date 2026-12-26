@@ -428,6 +428,8 @@ def run_eval_prompts(
         "distinct_3": avg("distinct_3"),
         "cliche_4gram": avg("cliche_4gram"),
         "slop_hits": avg("slop_hits"),
+        "trope_hits": avg("trope_hits"),
+        "end_word_dups": avg("end_word_dups"),
         "max_copy_span": max((r["metrics"].get("copy_span", 0) for r in records), default=0),
         "priv_name_hits": sum(r["metrics"].get("priv_name_hits", 0) for r in records),
         "gen_seconds": round(elapsed, 2),

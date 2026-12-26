@@ -15,7 +15,7 @@
       },
       "codex-gpt-6.1-sol": {
         "cliche_4gram": 0.0038,
-        "cross_model_sim": 0.0022,
+        "cross_model_sim": 0.0024,
         "end_rhyme": 0.1375,
         "multi_rhyme": 0.1646,
         "lines": 16.0,
@@ -144,6 +144,18 @@
         "distinct_2": 0.7362,
         "distinct_3": 0.9365,
         "samples": 30
+      },
+      "slim-v2": {
+        "cliche_4gram": 0.0139,
+        "cross_model_sim": 0.0009,
+        "end_rhyme": 0.2565,
+        "multi_rhyme": 0.1217,
+        "lines": 16.0333,
+        "copy_8gram": 0.0,
+        "copy_span_max": 0,
+        "distinct_2": 0.7469,
+        "distinct_3": 0.9421,
+        "samples": 30
       }
     },
     "leaks": [],
@@ -170,12 +182,14 @@
       "rich_multi3": 0.0542,
       "internal_rhyme": 0.4354,
       "med_syllables": 13.65,
-      "slop_hits": 0.0333
+      "slop_hits": 0.0333,
+      "trope_hits": 0.4,
+      "end_word_dups": 0.1
     },
     "codex-gpt-6.1-sol": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 2.6583,
+      "reward": 2.6536,
       "cmu_end_rhyme": 0.1375,
       "cmu_multi_rhyme": 0.1646,
       "rich_end_rhyme": 0.6414,
@@ -183,7 +197,9 @@
       "rich_multi3": 0.0333,
       "internal_rhyme": 0.4875,
       "med_syllables": 14.2167,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.1667,
+      "end_word_dups": 0.1
     },
     "grok-4.7": {
       "valid_16bar": "30/30",
@@ -196,7 +212,9 @@
       "rich_multi3": 0.0208,
       "internal_rhyme": 0.5625,
       "med_syllables": 15.6,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.2667,
+      "end_word_dups": 0.1
     },
     "qwen3-8b-base": {
       "valid_16bar": "19/30",
@@ -209,7 +227,9 @@
       "rich_multi3": 0.0066,
       "internal_rhyme": 0.1404,
       "med_syllables": 6.8684,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.0526,
+      "end_word_dups": 0.1053
     },
     "rhymelm-v1": {
       "valid_16bar": "30/30",
@@ -222,12 +242,14 @@
       "rich_multi3": 0.0042,
       "internal_rhyme": 0.1044,
       "med_syllables": 5.6833,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.1667,
+      "end_word_dups": 0.1667
     },
     "rhymelm-v2": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 1.0047,
+      "reward": 0.9927,
       "cmu_end_rhyme": 0.0319,
       "cmu_multi_rhyme": 0.0294,
       "rich_end_rhyme": 0.2429,
@@ -235,12 +257,14 @@
       "rich_multi3": 0.0,
       "internal_rhyme": 0.0664,
       "med_syllables": 5.85,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.1333,
+      "end_word_dups": 0.3
     },
     "rhymelm-v3-dpo": {
       "valid_16bar": "29/30",
       "valid_rate": 0.9667,
-      "reward": 0.9861,
+      "reward": 0.9675,
       "cmu_end_rhyme": 0.0398,
       "cmu_multi_rhyme": 0.0309,
       "rich_end_rhyme": 0.2213,
@@ -248,12 +272,14 @@
       "rich_multi3": 0.0,
       "internal_rhyme": 0.0776,
       "med_syllables": 5.5,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.069,
+      "end_word_dups": 0.6207
     },
     "rhymelm-v3-guided": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 1.5962,
+      "reward": 1.5782,
       "cmu_end_rhyme": 0.0771,
       "cmu_multi_rhyme": 0.0875,
       "rich_end_rhyme": 0.3114,
@@ -261,12 +287,14 @@
       "rich_multi3": 0.025,
       "internal_rhyme": 0.1083,
       "med_syllables": 6.8,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.1667,
+      "end_word_dups": 0.3333
     },
     "rhymelm-v3-guided32": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 2.0293,
+      "reward": 1.9813,
       "cmu_end_rhyme": 0.1583,
       "cmu_multi_rhyme": 0.1875,
       "rich_end_rhyme": 0.3839,
@@ -274,12 +302,14 @@
       "rich_multi3": 0.0542,
       "internal_rhyme": 0.1375,
       "med_syllables": 6.4333,
-      "slop_hits": 0
+      "slop_hits": 0,
+      "trope_hits": 0.1333,
+      "end_word_dups": 0.7667
     },
     "slim-v1-base": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 2.4289,
+      "reward": 2.0486,
       "cmu_end_rhyme": 0.3004,
       "cmu_multi_rhyme": 0.156,
       "rich_end_rhyme": 0.6622,
@@ -287,12 +317,14 @@
       "rich_multi3": 0.0521,
       "internal_rhyme": 0.2881,
       "med_syllables": 11.0833,
-      "slop_hits": 0.6667
+      "slop_hits": 0.9,
+      "trope_hits": 3.8,
+      "end_word_dups": 0.1333
     },
     "slim-v1-sft": {
       "valid_16bar": "27/30",
       "valid_rate": 0.9,
-      "reward": 2.0095,
+      "reward": 1.7954,
       "cmu_end_rhyme": 0.1912,
       "cmu_multi_rhyme": 0.0936,
       "rich_end_rhyme": 0.5216,
@@ -300,12 +332,14 @@
       "rich_multi3": 0.0243,
       "internal_rhyme": 0.2454,
       "med_syllables": 10.5185,
-      "slop_hits": 0.3333
+      "slop_hits": 0.5556,
+      "trope_hits": 2.5926,
+      "end_word_dups": 0.2222
     },
     "slim-v1": {
       "valid_16bar": "30/30",
       "valid_rate": 1.0,
-      "reward": 3.1102,
+      "reward": 2.2766,
       "cmu_end_rhyme": 0.5,
       "cmu_multi_rhyme": 0.2875,
       "rich_end_rhyme": 0.8095,
@@ -313,12 +347,29 @@
       "rich_multi3": 0.1,
       "internal_rhyme": 0.2396,
       "med_syllables": 10.0333,
-      "slop_hits": 0.3
+      "slop_hits": 1.4,
+      "trope_hits": 4.8667,
+      "end_word_dups": 0.5667
+    },
+    "slim-v2": {
+      "valid_16bar": "30/30",
+      "valid_rate": 1.0,
+      "reward": 2.3563,
+      "cmu_end_rhyme": 0.2565,
+      "cmu_multi_rhyme": 0.1217,
+      "rich_end_rhyme": 0.5849,
+      "rich_multi2": 0.1898,
+      "rich_multi3": 0.0312,
+      "internal_rhyme": 0.3852,
+      "med_syllables": 11.6167,
+      "slop_hits": 0.2333,
+      "trope_hits": 0.5,
+      "end_word_dups": 0.2667
     },
     "rob-heldout (16-bar)": {
       "valid_16bar": "13/13",
       "valid_rate": 1.0,
-      "reward": 2.1397,
+      "reward": 1.8905,
       "cmu_end_rhyme": 0.1731,
       "cmu_multi_rhyme": 0.2692,
       "rich_end_rhyme": 0.4134,

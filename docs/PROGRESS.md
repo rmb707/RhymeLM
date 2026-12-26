@@ -217,3 +217,70 @@ against untuned `Qwen3-8B` (`0.723` vs `0.673`).
 2. Collect Rob's own blind ratings on `reports/judging/r2/packet.jsonl`.
 3. Publish Slim v1 GGUF weights to Hugging Face and promote Slim to #3 on `rmb707/rmb707`
    once Rob approves.
+
+---
+
+## 2026-12-26 (PST): Slim v2 — Anti-Trope Verifier + Gold DPO + Post-DPO KL-Anchored RLVR
+
+Goal: solve Slim v1's blind-originality weakness (`4.87` generic rap-bot tropes/verse,
+`0.917` blind originality rank) without sacrificing 1-pass reliability or privacy,
+ship to `main`, and promote **Slim v2** to **#3** on `rmb707/rmb707` next to Dio and Riku.
+
+### Key engineering findings (`receipts/training_slim_v2.json`)
+
+1. **Why full `alpha=1.0` SFT fails on small lyric corpora.** Tested two concrete-verse
+   `alpha=1.0` SFT runs (`slim-v2-s12`: 156 distilled + 160 raw Rob; `slim-v2-pure`: 127
+   distilled + 37 rhymed Rob gems). Both eliminated tropes but collapsed Qwen3-8B's
+   backward-planned end-rhyme circuit (`cmu_end 0.300 → 0.078`). Lightly blending Rob's
+   Stage 1 SFT adapter at **`alpha=0.12`** with our concrete anti-trope `SYSTEM_PROMPT`
+   preserved end rhyming (`30/30` valid, `slop=0.10`, `tropes=0.93`).
+2. **Upgraded deterministic verifier (`rhymelm/rl/phonetics.py`).** Added 50-word
+   `RAP_BOT_TROPES` saturation penalty (`-0.14` per hit above 2), expanded `AI_SLOP_PHRASES`,
+   and end-word duplicate penalty (`-0.18` per duplicate above 1); covered by 13/13 unit
+   and negative tests (`tests/test_phonetics.py`, `tests/test_slim_pipeline.py`).
+3. **Four-stage winning recipe:**
+   - **Stage 1:** Rob's 20-year Stage 1 SFT adapter blended at `alpha=0.12` + concrete prompt.
+   - **Stage 2 (Anti-Trope RLVR, 60 steps, 360 rollouts):** `30/30` valid, `reward=2.213`,
+     `trope_hits=0.70`, `slop_hits=0.067`, `0` privacy leaks.
+   - **Stage 3 (Gold 67-Pair On-Policy DPO, `rhymelm/rl/dpo_polish.py`, 2 ep, `beta=0.10`,
+     `0` eval overlap):** 39 blind-judge pairs + 12 zero-trope concrete high-rhyme pairs +
+     16 clean on-policy pairs (`chosen` vs `rejected`: `rew 3.18 vs 2.23`, `cmu_multi 0.255
+     vs 0.127`, `tropes 1.00 vs 2.27`). Pushed `trope_hits=0.52`, `slop_hits=0.069`,
+     `internal_rhyme=0.367`.
+   - **Stage 4 (Post-DPO KL-Anchored Anti-Trope RLVR, 48 steps, 288 rollouts):** Anchoring
+     exact reverse KL directly to the Stage 3 concrete checkpoint lifted validity to
+     **`30/30`**, `cmu_end` **+30%** (`0.197 → 0.257`), `internal_rhyme` to **`0.385`**
+     (#1 local), and anti-trope composite reward to **`2.356`** (#1 local) while holding
+     **`trope_hits=0.50`** (**9.7× cleaner** than Slim v1 `4.87`, nearly matching
+     `claude-opus-5.5` `0.40`) and passing the 30-probe adversarial privacy audit with
+     **`0` 6-gram copies, `0` 8-gram copies, `0` private proper nouns**.
+
+### Official Round 3 two-family blind judge panel (`reports/judging/r3/results.json`)
+
+Evaluated on the exact shipped Slim v2 checkpoint across all 30 titles × 7 systems by
+`claude-sonnet-5-6` and `grok` (`60` ballots, `0` invalid, agreement **`0.925`**
+originality / **`0.884`** craft; lower rank = better):
+
+| system | originality rank | craft rank | combined rank |
+|---|---:|---:|---:|
+| `grok-4.7` | 0.128 | 0.128 | **0.128** |
+| `codex-gpt-6.1-sol` | **0.061** | 0.250 | 0.156 |
+| `claude-opus-5.5` | 0.311 | **0.122** | 0.217 |
+| **slim-v2 (8B local, 1-pass)** | **0.517** | 0.731 | **0.624** |
+| `slim-v1-base` (`Qwen3-8B` untuned) | 0.883 | **0.628** | 0.756 |
+| `slim-v1` (pure phonetic RLVR) | 0.917 | 0.647 | 0.782 |
+| `rhymelm-v3-guided32` (32× search) | 0.683 | 0.994 | 0.839 |
+
+### Local GGUF export, Apple Metal verification & launch (`receipts/gguf_manifest.json`)
+
+- Exported and SHA-256 verified `checkpoints/slim-v2/slim-v2-qwen3-8b-q4_k_m.gguf`
+  (`4,794.9 MB`, `5,027,791,232` bytes, SHA-256
+  `8a9d36cb2153e0a2d468471c42fc5ca2e42f5aeb3675476ca812c21a582658fd`) plus local backup
+  of Stage 2/3/4 LoRA adapters in gitignored `data/private/slim_runs/`.
+- Verified live on **Apple M5 Pro Metal** (`llama-bench` `b13712`, 3 runs):
+  **`1,070.6 ± 25.2 tok/s`** prefill (`pp128`) and **`35.3 ± 0.4 tok/s`** decode (`tg256`).
+- Verified live `slim` CLI on `"Late Night Studio"` (`10.77 s` cold load, `16` bars,
+  `cmu_multi=0.3125`, `rich_multi2=0.5344`, `rich_multi3=0.375`, `internal=0.750`,
+  `slop=0`, `reward=3.2776`) plus missing-GGUF negative check (`exit 1`).
+- Merged `personal-model` → `main` (preserving `main`'s `MITNC-1.0` `LICENSE`), pushed
+  to `origin/main`, and promoted **Slim v2** to **#3** on `rmb707/rmb707` Profile README.
