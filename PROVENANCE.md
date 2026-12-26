@@ -1,48 +1,41 @@
 # Provenance
 
-Models, data and libraries used by the personal-model pipeline (`rhymelm/ingest`,
-`rhymelm/training/sft_qlora.py`, `rhymelm/eval`). Licences read from package
-metadata / Hugging Face model cards at pin time (2026-11-11).
+Models, data, and libraries used by **Slim v1** (`rhymelm/ingest/slim_corpus.py`,
+`rhymelm/rl/train_slim.py`, `rhymelm/rl/export_gguf.py`, `rhymelm/eval`) and the
+earlier Nov 11 RhymeLM baseline (`rhymelm/training/sft_qlora.py`).
 
 ## Models
 
-| Model | Revision | Licence | Use |
+| Model | Role | Licence | Notes |
 |---|---|---|---|
-| [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base) | `49e3418fbbbca6ecbdf9608b4d22e5a407081db4` | Apache-2.0 | Base LLM for QLoRA fine-tune |
-| [Systran/faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) | `edaa852ec7e145841d8ffdb056a99866b5f0a478` | MIT | Voice-memo transcription |
+| [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) | **Slim v1 base model** | Apache-2.0 | Selected after 6-model Colab shootout (`30/30` zero-shot valid, `51.2 tok/s` 4-bit batched) |
+| [Qwen/Qwen3-8B-Base](https://huggingface.co/Qwen/Qwen3-8B-Base) (`49e3418f...`) | Nov 11 baseline (`v1–v3`) | Apache-2.0 | Base LLM for the original Nov 11 QLoRA/DPO experiments |
+| [Systran/faster-whisper-large-v3](https://huggingface.co/Systran/faster-whisper-large-v3) (`edaa852e...`) | Voice-memo transcription | MIT | Transcribed Rob's private audio memos into text |
 
-Considered and deferred: `Qwen/Qwen3.5-9B-Base` (Apache-2.0). Hybrid linear-attention
-layers plus a vision tower; its fast kernels are unavailable on Windows, so it is a
-stage-2 candidate for a Linux training host.
+### Lightweight 2026 Candidates Evaluated & Rejected (2026-12-25)
+
+| Candidate | Outcome | Measured Finding |
+|---|---|---|
+| `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` | Blocked | Requires `mamba-ssm` wheel unavailable for Python 3.13 + CUDA 13.0 on Colab |
+| `Qwen/Qwen3.5-4B` | Too slow on T4 | Fell back to slow reference PyTorch without `causal_conv1d` / `flash-linear-attention` |
+| `nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1` | Rejected | `0/30` valid zero-shot; `4/30` after SFT (function-calling tone and line repetition) |
+| `nvidia/Llama-3.1-Nemotron-Nano-8B-v1` | Rejected | `1/3` valid zero-shot with stiff corporate phrasing |
+| `Qwen/Qwen3-4B` | Runner-up | `2/3` valid zero-shot (`34.5 tok/s`), no speed advantage over `Qwen3-8B` in 4-bit |
 
 ## Data
 
 | Data | Licence | In repo? |
 |---|---|---|
-| Rob's own lyrics (Obsidian notes, voice memos) | All rights reserved (Rob) | **Never.** Lives in gitignored `data/private/` |
+| Rob's 20-year personal lyrics (Obsidian notes, voice memos, Apple Notes audit) | All rights reserved (Rob) | **Never.** Lives in gitignored `data/private/` |
 | CMU Pronouncing Dictionary (via NLTK) | BSD-style | Downloaded at runtime |
-| `lyrics_raw.csv` (Kaggle "Rap Lyrics for NLP") | See Kaggle page; lyrics are third-party copyrighted | Legacy; used only as the public cliché reference in eval. Review before any release. |
+| `lyrics_raw.csv` (Kaggle "Rap Lyrics for NLP") | Third-party copyrighted | Legacy public cliché-rate reference only; never used in Slim v1 weights |
 
-Only generated samples that pass the scoreboard's leak check (no span of 8+
-words copied from the private corpus) are committed under `reports/samples/`.
+Every committed sample in `reports/samples/` passed `rhymelm/eval/publish_samples.py`
+(zero verbatim spans >= 8 words against the private corpus, zero private proper nouns).
+Slim v1 also passed a 30-probe adversarial title-extraction audit (`0` 6-gram copies,
+`0` 8-gram copies, `0` private proper nouns).
 
-## Libraries (pinned in `requirements-train.txt`)
+## Export & Runtime
 
-| Package | Version | Licence |
-|---|---|---|
-| torch (cu128) | 2.11.0 | BSD-3-Clause |
-| transformers | 5.22.2 | Apache-2.0 |
-| peft | 0.21.2 | Apache-2.0 |
-| trl | 1.17.1 | Apache-2.0 |
-| bitsandbytes | 0.50.2 | MIT |
-| accelerate | 1.15.0 | Apache-2.0 |
-| datasets | 5.2.0 | Apache-2.0 |
-| huggingface-hub | 2.4.0 | Apache-2.0 |
-| faster-whisper | 1.2.1 | MIT |
-| ctranslate2 | 4.9.0 | MIT |
-| nltk | 3.10.4 | Apache-2.0 |
-| pandas | 3.1.1 | BSD-3-Clause |
-| numpy | 2.5.4 | BSD-3-Clause (+ bundled permissive) |
-| pyyaml | 6.0.3 | MIT |
-
-External tool: `ffmpeg` (CLI, not bundled) decodes audio for transcription.
+- Local inference weights are quantized via [llama.cpp](https://github.com/ggml-org/llama.cpp) (`Q4_K_M`, `4,794.9 MB`, SHA-256 in [`receipts/gguf_manifest.json`](receipts/gguf_manifest.json)).
+- Measured locally on Apple M5 Pro Metal (`llama.cpp` `b13712`): `1,128.2 tok/s` prefill (`pp128`), `40.4 tok/s` decode (`tg256`).

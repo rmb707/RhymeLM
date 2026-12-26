@@ -5,6 +5,8 @@ dist/
 build/
 *.pt
 *.pth
+*.gguf
+*.safetensors
 checkpoints/
 experiments/
 *.png

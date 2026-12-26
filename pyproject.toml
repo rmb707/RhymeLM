@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rhymelm"
-version = "3.0.0"
-description = "Retrieval-augmented rap verse generation with FAISS + GPT-2 XL"
+version = "4.0.0"
+description = "Slim (RhymeLM): lightweight local rap lyricist trained with phonetic RLVR"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
@@ -31,6 +31,7 @@ dev = ["jupyter", "ipywidgets"]
 peft = ["peft>=0.10", "accelerate"]
 
 [project.scripts]
+slim = "rhymelm.cli.slim:main"
 rhymelm-train = "rhymelm.cli.train:main"
 rhymelm-generate = "rhymelm.cli.generate:main"
 

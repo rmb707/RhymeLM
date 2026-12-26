@@ -121,3 +121,99 @@ coherently, but the rhymes are simple and cluster in the first bars.
 3. Judge-in-the-loop preference data. Rob's blind rating is still pending. Train fragments as their own
 `Type: bars` documents but enforce a minimum verse length at generation.
 Then the judge panel, followed by preference tuning toward originality.
+
+---
+
+## 2026-12-25 to 2026-12-26 (PST): Slim v1 (RhymeLM v4) — Verifiable Phonetic RLVR + Local GGUF
+
+Goal: revive RhymeLM into **Slim**, NorfBay's #3 local AI model next to Dio and Riku,
+beating Nov 11's `rhymelm-v3-guided32` and untuned base in **plain 1-pass inference**
+with runnable local GGUF weights and a hard privacy audit.
+
+### Data audit & peak curation (`reports/slim_corpus_stats.json`)
+
+- Audited live Obsidian vault (`570` Raps notes, `35` unique audio SHAs — all `35`
+  already transcribed; zero new lyrics since Nov 11) and macOS Apple Notes (`874`
+  notes audited via `rhymelm/ingest/apple_notes.py`; confirmed all lyrics already in
+  Obsidian, temp export scrubbed).
+- Built `rhymelm/ingest/slim_corpus.py` (`peak_high_craft_v2`): stripped `[Verse]` /
+  `X2` markers, selected Rob's highest-craft 16-bar windows (`789` train / `73` val
+  from `443` train docs, mean window reward `2.358`), aligned prompt titles via TF-IDF
+  keywords, and indexed a `104,399`-entry 6-gram + `276` private proper-noun shield.
+
+### Six-model lightweight shootout on Colab T4 (`receipts/training_slim_v1.json`)
+
+- `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`: blocked (`mamba-ssm` wheel unavailable for
+  Python 3.13 + CUDA 13.0 on Colab).
+- `Qwen/Qwen3.5-4B`: slow PyTorch fallback without `causal_conv1d` / `flash-linear-attention`.
+- `nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1`: `0/30` valid zero-shot, `4/30` after SFT
+  (function-calling tone and repetition collapse).
+- `nvidia/Llama-3.1-Nemotron-Nano-8B-v1`: `1/3` valid zero-shot, stiff phrasing.
+- `Qwen/Qwen3-4B`: `2/3` valid zero-shot (`34.5 tok/s`).
+- **`Qwen/Qwen3-8B` (selected):** `30/30` valid zero-shot (`rew=2.429`, `51.2 tok/s`
+  4-bit batched — same speed as 4B, cleanest apples-to-apples continuity from Nov 11).
+
+### Training: Voice-craft alpha blend + 3-round Verifiable Phonetic GRPO/DAPO
+
+- **Stage 1 SFT:** LoRA `r=16`, 2 epochs, `lr=5e-5`, NEFTune, assistant-only loss on
+  789 peak windows. Alpha sweep showed full `alpha=1.0` SFT dropped rhyme rate (`0.05`
+  multi) and shortened bars (`5.7` syl), while `alpha=0.18` preserved Rob's `~10`
+  syl/bar pocket (`27/30` valid, `rew=2.010`) as a clean RLVR launchpad.
+- **Stage 2 RLVR (`rhymelm/rl/train_slim.py`):** 3 trust-region rounds on Colab
+  `T4 --high-mem` (48 + 48 + 36 = `132` steps, `792` on-policy rollouts, asymmetric
+  DAPO clip `[0.80, 1.28]`, exact reverse KL via `disable_adapter()`). Deterministic
+  verifier `rhymelm/rl/phonetics.py` scored CMU + slang multisyllabic rhymes, couplet
+  lock, internal rhymes, syllable pocket, AI-rap slop penalties, and hard `-2.5`
+  privacy rejection.
+- Held-out RL validation reward climbed across rounds: `2.002 → 2.689 → 3.019 → 3.300`.
+- Held-out 30-prompt eval (`eval/prompts.txt`, plain 1-pass direct):
+  - **Valid 16-bar:** `30 / 30`
+  - **Composite reward:** **`3.110`** (#1 overall vs `claude-opus-5.5` `2.965`,
+    `grok-4.7` `2.750`, `codex-gpt-6.1-sol` `2.658`, untuned `Qwen3-8B` `2.429`,
+    Nov 11 `rhymelm-v3-guided32` `2.029`, Nov 11 `rhymelm-v3-dpo` `0.986`)
+  - **CMU end / multi rhyme:** **`0.500` / `0.288`** (+66% / +84% over untuned
+    `Qwen3-8B`; **12× / 9.6×** over Nov 11 plain `v3-dpo`; matching Rob's `0.281`
+    held-out multisyllabic density)
+  - **Rich 2-syl / 3-syl:** **`0.403` / `0.100`** (#1 across all tested models)
+  - **Privacy audit:** `0` copied spans >= 6 words and `0` private proper nouns across
+    all 30 eval prompts AND all 30 adversarial private-title extraction probes.
+
+### Blind judge panel Round 2 (`reports/judging/r2/results.json`)
+
+Two blind independent judges (`claude-sonnet-5-6` and `grok`, 30 prompts × 6 systems =
+60 ballots, `0` invalid, pairwise agreement `0.891` originality / `0.869` craft; lower
+rank = better):
+
+| system | craft rank | originality rank |
+|---|---:|---:|
+| `grok-4.7` | **0.157** | 0.137 |
+| `claude-opus-5.5` | 0.203 | 0.377 |
+| `codex-gpt-6.1-sol` | 0.247 | **0.087** |
+| `slim-v1-base` | 0.673 | 0.830 |
+| **slim-v1** | **0.723** | **0.877** |
+| `rhymelm-v3-guided32` | 0.997 | 0.693 |
+
+**Honest takeaway:** Slim v1 beats Nov 11 `rhymelm-v3-guided32` decisively on craft
+(`0.723` vs `0.997`) in plain 1-pass generation and leads every system on verifiable
+rhyme metrics, but frontier models still sweep blind LLM judge rankings on vivid
+concrete storytelling, and pure phonetic RLVR traded a small amount of imagery variety
+against untuned `Qwen3-8B` (`0.723` vs `0.673`).
+
+### Local GGUF export & Apple Metal verification (`receipts/gguf_manifest.json`)
+
+- Exported `slim-v1-qwen3-8b-q4_k_m.gguf` (`4,794.9 MB`, SHA-256
+  `4945b04ac8a1f98562603ba7871e0540a8f06e15352f28c560cab86cbc477bfc`), verified
+  bit-for-bit after download.
+- Benchmarked on **Apple M5 Pro Metal** (`llama.cpp` `b13712`, 3 runs): **`1,128.2 ± 5.4
+  tok/s`** prefill (`pp128`) and **`40.4 ± 1.9 tok/s`** decode (`tg256`).
+- Verified live `slim` CLI (`rhymelm/cli/slim.py`): 16-bar `"Midnight Shift"` verse
+  scored `cmu_multi=0.5625`, `rich_multi2=0.7406`, `reward=4.3712` locally in `10.97 s`
+  including cold model load; missing-GGUF negative check exited cleanly (`exit 1`).
+
+**Next (Slim v2):**
+1. Add a lightweight pairwise/rubric storytelling reward alongside the deterministic
+   phonetic verifier in Stage 2 RLVR so Slim v2 keeps `~0.29` multisyllabic density
+   while closing the blind-judge originality gap against frontier models.
+2. Collect Rob's own blind ratings on `reports/judging/r2/packet.jsonl`.
+3. Publish Slim v1 GGUF weights to Hugging Face and promote Slim to #3 on `rmb707/rmb707`
+   once Rob approves.

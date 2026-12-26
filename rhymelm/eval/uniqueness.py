@@ -111,8 +111,8 @@ def rhyme_rates(text: str, cmu: dict) -> tuple[float, float]:
 
 
 def family(system: str) -> str:
-    """'rhymelm-v3-dpo' -> 'rhymelm'; every other system is its own family."""
-    return "rhymelm" if system.startswith("rhymelm") else system
+    """'rhymelm-v3-dpo' / 'slim-v1' -> 'rhymelm'; every other system is its own family."""
+    return "rhymelm" if system.startswith(("rhymelm", "slim")) else system
 
 
 def jaccard(a: set, b: set) -> float:

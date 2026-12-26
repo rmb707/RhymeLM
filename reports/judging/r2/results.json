@@ -1,0 +1,81 @@
+{
+  "round": "r2",
+  "judges": [
+    "claude-sonnet-5-6",
+    "grok"
+  ],
+  "invalid_votes": 0,
+  "mean_rank": {
+    "originality": {
+      "codex-gpt-6.1-sol": 0.087,
+      "grok-4.7": 0.137,
+      "claude-opus-5.5": 0.377,
+      "rhymelm-v3-guided32": 0.693,
+      "slim-v1-base": 0.83,
+      "slim-v1": 0.877
+    },
+    "craft": {
+      "grok-4.7": 0.157,
+      "claude-opus-5.5": 0.203,
+      "codex-gpt-6.1-sol": 0.247,
+      "slim-v1-base": 0.673,
+      "slim-v1": 0.723,
+      "rhymelm-v3-guided32": 0.997
+    }
+  },
+  "first_place": {
+    "originality": {
+      "codex-gpt-6.1-sol": 36,
+      "grok-4.7": 22,
+      "claude-opus-5.5": 2
+    },
+    "craft": {
+      "grok-4.7": 30,
+      "claude-opus-5.5": 16,
+      "codex-gpt-6.1-sol": 14
+    }
+  },
+  "by_judge": {
+    "claude-sonnet-5-6": {
+      "originality": {
+        "grok-4.7": 0.14,
+        "codex-gpt-6.1-sol": 0.08,
+        "claude-opus-5.5": 0.38,
+        "slim-v1-base": 0.853,
+        "slim-v1": 0.913,
+        "rhymelm-v3-guided32": 0.633
+      },
+      "craft": {
+        "codex-gpt-6.1-sol": 0.167,
+        "grok-4.7": 0.233,
+        "claude-opus-5.5": 0.2,
+        "slim-v1": 0.733,
+        "slim-v1-base": 0.673,
+        "rhymelm-v3-guided32": 0.993
+      }
+    },
+    "grok": {
+      "originality": {
+        "codex-gpt-6.1-sol": 0.093,
+        "grok-4.7": 0.133,
+        "claude-opus-5.5": 0.373,
+        "rhymelm-v3-guided32": 0.753,
+        "slim-v1-base": 0.807,
+        "slim-v1": 0.84
+      },
+      "craft": {
+        "grok-4.7": 0.08,
+        "claude-opus-5.5": 0.207,
+        "codex-gpt-6.1-sol": 0.327,
+        "slim-v1": 0.713,
+        "slim-v1-base": 0.673,
+        "rhymelm-v3-guided32": 1.0
+      }
+    }
+  },
+  "pairwise_agreement": {
+    "originality": 0.891,
+    "craft": 0.869
+  },
+  "note": "mean_rank: 0 = always best, 1 = always worst. Judges are blind to system names."
+}

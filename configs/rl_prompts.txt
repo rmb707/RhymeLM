@@ -1,0 +1,251 @@
+# Disjoint training titles for Stage 2 Verifiable Phonetic RLVR (GRPO/DAPO).
+# Strictly disjoint from eval/prompts.txt and Rob's Obsidian/Apple Notes titles.
+# First 24 titles are held out as the RL validation split; remaining 216 train RLVR.
+
+# --- RL Validation Split (24 titles) ---
+Redwood Fog
+Midnight Laundromat
+Check Engine Light
+Copper Wire
+Drywall Dust
+Third Floor Walkup
+Spare Key Under The Mat
+Late Fee Notice
+Cold Coffee On The Dash
+Broken Taillight
+County Line Exit
+Gravel Driveway
+Last Cigarette In The Pack
+Rusted Padlock
+Paper Cup Whisky
+Half Tank Of Gas
+Screen Door Slamming
+Waitlist Number Nine
+Night Bus To Vallejo
+Overdrawn Checking
+Concrete Bleachers
+Static On The AM Dial
+Bent Fender Blues
+Rain On The Tin Roof
+
+# --- RL Training Split (216 titles) ---
+Highway 101 South
+Diesel Smoke At Dawn
+Payday Loan Window
+Plastic Lawn Chairs
+Basement Dehumidifier
+Siren Three Blocks Over
+Bounced Rent Check
+Faded Letterman Jacket
+Cracked Windshield Glare
+Backseat Suitcase
+Warehouse Forklift Shift
+Unpaid Utility Bill
+Mismatched Socks
+Cheap Motel Ice Machine
+Empty Pantry Shelf
+Alleyway Basketball Hoop
+Cold Radiator Clank
+Worn Out Work Boots
+Bus Transfer Ticket
+Torn Spiral Notebook
+Front Porch Floodlight
+Borrowed Folding Table
+Late Night Taco Truck
+Greyhound Terminal Bench
+Half Painted Bedroom
+Overtime Punch Card
+Chain Link Horizon
+Flickering Porch Bulb
+Unanswered Voicemail
+Duct Tape Bumper
+Sidewalk Chalk Outline
+Payphone Coin Return
+Foggy Bridge Toll
+Bunk Bed Ceiling
+Hand Me Down Coat
+Grocery Store Receipt
+Parking Ticket Envelope
+Early Morning Frost
+Worn Steering Wheel
+Vacant Strip Mall
+Metal Folding Chair
+Backyard Fire Pit
+Frayed Shoelace Knot
+Leaky Kitchen Faucet
+Discount Tire Lot
+Abandoned Rail Yard
+Broken AC Vent
+Neon Diner Booth
+Night Watchman Rounds
+Cracked Phone Screen
+Two Dollar Scratcher
+Waiting Room Magazine
+Subway Turnstile Click
+Muddy Floor Mats
+Old Cassette Deck
+Rusty Swing Set
+Dim Hallway Carpet
+Quarter Slot Arcade
+Cardboard Moving Boxes
+Third Shift Breakroom
+Paved Over Creek
+Dusty Trophy Shelf
+Yellow Streetlight Hum
+Spare Tire Trunk
+Loose Porch Step
+Rainy Recess Bell
+Cheap Plastic Umbrella
+Faded Polaroid Corner
+Quiet Cul De Sac
+Gravel Shoulder Pullover
+Cracked Vinyl Booth
+Midnight Drive Thru
+Steel Toe Blisters
+Tin Foil Leftovers
+Old Mailbox Flag
+Chipped Coffee Mug
+Unfinished Garage Wall
+Heavy Winter Overcoat
+Corner Bodega Cat
+Warm Soda Can
+Scratched CD Case
+Night Shift Nurse
+Broken Thermostat
+Stained Apron Strings
+Dry Creek Bed
+Long Freight Train
+Empty Bleacher Row
+Distant Foghorn Call
+Peeled Paint Sill
+Back Alley Dumpster
+Loose Change Jar
+Squeaky Ceiling Fan
+Late Bus Schedule
+Faded Tattoo Ink
+Unpaved Back Road
+Locked Storage Unit
+Wrinkled Dollar Bill
+Cold Basement Stairs
+Plastic Milk Crate
+Torn Screen Window
+Midnight Toll Booth
+Damp Basement Concrete
+Shattered Side Mirror
+Half Empty Ashtray
+Worn Guitar Fret
+Old Yearbook Margin
+Flickering Vending Machine
+Heavy Backpack Straps
+Grimy Window Blind
+Rusty Chain Fence
+Stale Donut Box
+Broken Porch Swing
+Empty Gas Can
+Cold Shower Valve
+Faded Basketball Paint
+Cracked Plaster Wall
+Night Train Whistle
+Worn Leather Belt
+Dirty Laundry Hamper
+Paper Bag Lunch
+Squeaky Shopping Cart
+Foggy Harbor Pier
+Late Night Pharmacy
+Chipped Front Tooth
+Borrowed Jump Cables
+Empty Coat Hanger
+Silent Living Room
+Overgrown Side Yard
+Broken Shoehorn
+Mismatched Tupperware
+Cold Bus Stop Bench
+Rusty Bike Chain
+Old Tool Box Latch
+Dimly Lit Stairwell
+Worn Kitchen Linoleum
+Faded Denim Collar
+Cracked Sidewalk Slab
+Midnight Gas Station
+Quiet Sunday Morning
+Torn Couch Cushion
+Heavy Steel Door
+Empty Soda Crate
+Broken Wall Clock
+Distant Siren Fade
+Worn Carpet Tread
+Old Baseball Glove
+Flickering Hallway Tube
+Cold Steering Column
+Stained Ceiling Tile
+Locked Utility Closet
+Faded Road Sign
+Loose Gravel Turn
+Night Shift Bakery
+Empty Tip Jar
+Cracked Porcelain Sink
+Rusty Coat Hook
+Borrowed Truck Bed
+Quiet Motel Corridor
+Worn Pocket Bible
+Old Radio Knob
+Chipped Paint Rail
+Late Autumn Wind
+Broken Window Latch
+Empty Picture Frame
+Cold Asphalt Steam
+Faded Bumper Sticker
+Torn Pocket Lining
+Heavy Garage Door
+Squeaky Porch Gate
+Dim Kitchen Counter
+Rusty Mail Slot
+Worn Sneaker Sole
+Old Paystub Stack
+Cracked Coffee Carafe
+Night Guard Flashlight
+Empty Locker Shelf
+Silent Payday Friday
+Faded Brick Alley
+Loose Floorboard Creak
+Broken Belt Loop
+Cold Harbor Breeze
+Stained Work Shirt
+Locked Rooftop Hatch
+Faded Street Chalk
+Torn Canvas Bag
+Heavy Rain Gutter
+Squeaky Bar Stool
+Dim Garage Lamp
+Rusty Padlock Key
+Worn Wool Beanie
+Old Vinyl Sleeve
+Cracked Rear Window
+Midnight Freight Dock
+Empty Milk Carton
+Quiet Bridge Overpass
+Faded Hoodie Drawstring
+Loose Muffler Rattle
+Broken Zipper Track
+Cold Patio Stone
+Stained Receipt Roll
+Locked Shed Latch
+Faded Neon Signboard
+Torn Paper Ticket
+Heavy Iron Gate
+Squeaky Locker Hinge
+Dim Corner Booth
+Rusty Water Pipe
+Worn Flannel Cuff
+Old Notebook Margin
+Cracked Clay Pot
+Midnight Convenience Store
+Empty Coffee Filter
+Quiet Trailer Park
+Faded Canvas Tent
+Loose Wire Fence
+Broken Keychain Ring
+Cold Cement Floor
+Stained Collar Edge
+Locked Alley Gate
+Faded Chalkboard Line

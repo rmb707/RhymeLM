@@ -1,0 +1,33 @@
+{
+  "name": "slim-v1-qwen3-8b",
+  "artifacts": {
+    "Q4_K_M": {
+      "file": "slim-v1-qwen3-8b-q4_k_m.gguf",
+      "bytes": 5027791232,
+      "mb": 4794.88,
+      "sha256": "4945b04ac8a1f98562603ba7871e0540a8f06e15352f28c560cab86cbc477bfc"
+    }
+  },
+  "apple_metal_bench": {
+    "device": "Apple M5 Pro",
+    "llama_cpp_build": "b13712 (0376b39f9)",
+    "model_n_params": 8190735360,
+    "prefill_pp128_tok_s": 1128.19,
+    "prefill_pp128_std": 5.39,
+    "decode_tg256_tok_s": 40.4,
+    "decode_tg256_std": 1.91,
+    "runs": 3,
+    "live_cli_smoke": {
+      "prompt": "Midnight Shift",
+      "seed": 42,
+      "bars": 16,
+      "wall_seconds_cold_load": 10.97,
+      "reward": 4.3712,
+      "cmu_multi_rhyme": 0.5625,
+      "rich_multi2": 0.7406,
+      "rich_multi3": 0.1875,
+      "internal_rhyme": 0.4375,
+      "med_syllables": 10.0
+    }
+  }
+}
