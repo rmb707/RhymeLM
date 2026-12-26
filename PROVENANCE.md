@@ -39,6 +39,6 @@ Both **Slim v2** and **Slim v1** passed a 30-probe adversarial title-extraction 
 
 ## Export, Runtime & Code Licence
 
-- **Slim v2 (`Q4_K_M`)**: `4,794.9 MB` (`5,027,791,232` bytes), SHA-256 `8a9d36cb2153e0a2d468471c42fc5ca2e42f5aeb3675476ca812c21a582658fd` ([`receipts/gguf_manifest.json`](receipts/gguf_manifest.json)). Measured on Apple M5 Pro Metal (`llama.cpp` `b13712`): `1,070.6 tok/s` prefill (`pp128`), `35.3 tok/s` decode (`tg256`).
+- **Slim v2 (`Q4_K_M`)**: `4,794.9 MB` (`5,027,791,232` bytes), SHA-256 `8a9d36cb2153e0a2d468471c42fc5ca2e42f5aeb3675476ca812c21a582658fd`, hosted at [huggingface.co/rmb707/Slim-v2](https://huggingface.co/rmb707/Slim-v2) ([`receipts/gguf_manifest.json`](receipts/gguf_manifest.json)). Measured on Apple M5 Pro Metal (`llama.cpp` `b13712`): `1,070.6 tok/s` prefill (`pp128`), `35.3 tok/s` decode (`tg256`).
 - **Slim v1 (`Q4_K_M`)**: `4,794.9 MB` (`5,027,791,232` bytes), SHA-256 `4945b04ac8a1f98562603ba7871e0540a8f06e15352f28c560cab86cbc477bfc`. Measured on Apple M5 Pro Metal (`llama.cpp` `b13712`): `1,128.2 tok/s` prefill (`pp128`), `40.4 tok/s` decode (`tg256`).
 - Repository code, verifier, documentation, and benchmark receipts are licensed under **MIT + NO CLAUDE License (MITNC-1.0)** (`LICENSE`); `Qwen/Qwen3-8B` base weights are Apache-2.0.

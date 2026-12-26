@@ -1,9 +1,12 @@
 # Slim (RhymeLM v4)
 
-Training code, deterministic phonetic + anti-trope verifier, and raw benchmark receipts for **Slim v2** — NorfBay's **#3 local AI model** alongside [Dio 3.5 Unleashed](https://github.com/rmb707/dio) and [Riku v4](https://github.com/rmb707/riku).
+<img src="slim.jpg" alt="Slim, a gunmetal cybernetic hip-hop lyricist robot with glowing amber eyes, temple audio waveforms, a dark charcoal NB hoodie, matte-gold chain, and pocket rhyme notebook holding a vintage condenser microphone" width="360">
+
+Training code, deterministic phonetic + anti-trope verifier, and raw benchmark receipts for **[Slim v2](https://huggingface.co/rmb707/Slim-v2)** — NorfBay's **#3 local AI model** alongside [Dio 3.5 Unleashed](https://github.com/rmb707/dio) and [Riku v4](https://github.com/rmb707/riku).
 
 RhymeLM started as my first Transformer built from scratch in PyTorch (`rhymelm/models/transformer.py`). **Slim v2** revives the project into a local **8.19B (`4.68 GiB` Q4_K_M GGUF)** hip-hop lyricist trained on 20 years of my own lyrics with a four-stage **SFT alpha-blend → Anti-Trope Verifiable RLVR → Gold DPO → Post-DPO KL-Anchored RLVR** pipeline — writing concrete, trope-free 16-bar verses in a single local pass with **zero raw lyrics in this repo** and **zero memorization leaks**.
 
+- **Weights (`Q4_K_M` GGUF):** [huggingface.co/rmb707/Slim-v2](https://huggingface.co/rmb707/Slim-v2) (`4.68 GiB`, SHA-256 verified)
 - **Origin code:** hand-built PyTorch Transformer, LSTM+Attention, multi-task Phoneme Head, and BPE tokenizer remain intact in `rhymelm/models/` and `rhymelm/data/`.
 - **Local runtime:** runs offline on Apple Silicon Metal or NVIDIA GPUs via [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`1,070.6 tok/s` prefill / `35.3 tok/s` decode on Apple M5 Pro).
 - **Receipts:** full per-system scores, training curves, privacy audits, and blind judge ballots live in [`receipts/`](receipts/) and [`reports/`](reports/).
