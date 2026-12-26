@@ -1,0 +1,41 @@
+{
+  "curation": "peak_high_craft_v2",
+  "sources": {
+    "obsidian_train_docs": 443,
+    "val_docs": 34,
+    "test_docs": 24,
+    "total_train_words": 100357
+  },
+  "sft": {
+    "train": {
+      "examples": 789,
+      "think": 395,
+      "direct": 394,
+      "exact_16bar": 701,
+      "mean_window_reward": 2.3582
+    },
+    "val": {
+      "examples": 73,
+      "think": 37,
+      "direct": 36,
+      "exact_16bar": 63,
+      "mean_window_reward": 2.2674
+    }
+  },
+  "privacy_shield": {
+    "docs_indexed": 501,
+    "unique_6grams": 104399,
+    "private_proper_nouns": 276
+  },
+  "rob_heldout_16bar": {
+    "docs": 13,
+    "cmu_end_rhyme": 0.1731,
+    "cmu_multi_rhyme": 0.2692,
+    "rich_end_rhyme": 0.4134,
+    "rich_multi2": 0.282,
+    "rich_multi3": 0.149,
+    "internal_rhyme": 0.3365,
+    "med_syllables": 8.9231,
+    "reward": 1.9946
+  }
+}

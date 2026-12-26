@@ -1,0 +1,11 @@
+{
+  "distilled_total": 160,
+  "distilled_accepted": 156,
+  "rob_peak_direct_kept": 160,
+  "sft_train_examples": 446,
+  "sft_val_examples": 33,
+  "distilled_mean_reward": 3.1265,
+  "distilled_mean_m2": 0.3872,
+  "distilled_mean_cmum": 0.2204,
+  "distilled_mean_tropes": 0.0577
+}

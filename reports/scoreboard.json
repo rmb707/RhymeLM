@@ -1,0 +1,171 @@
+{
+  "systems": {
+    "claude-opus-5.5": {
+      "cliche_4gram": 0.0058,
+      "cross_model_sim": 0.0033,
+      "end_rhyme": 0.3042,
+      "multi_rhyme": 0.1896,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8525,
+      "distinct_3": 0.9899,
+      "samples": 30
+    },
+    "codex-gpt-6.1-sol": {
+      "cliche_4gram": 0.0038,
+      "cross_model_sim": 0.0024,
+      "end_rhyme": 0.1375,
+      "multi_rhyme": 0.1646,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8779,
+      "distinct_3": 0.9904,
+      "samples": 30
+    },
+    "grok-4.7": {
+      "cliche_4gram": 0.0014,
+      "cross_model_sim": 0.001,
+      "end_rhyme": 0.4104,
+      "multi_rhyme": 0.1292,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8577,
+      "distinct_3": 0.9891,
+      "samples": 30
+    },
+    "qwen3-8b-base": {
+      "cliche_4gram": 0.0091,
+      "cross_model_sim": 0.0027,
+      "end_rhyme": 0.0278,
+      "multi_rhyme": 0.047,
+      "lines": 15.2667,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.9233,
+      "distinct_3": 0.996,
+      "samples": 30
+    },
+    "rhymelm-v1": {
+      "cliche_4gram": 0.0252,
+      "cross_model_sim": 0.0005,
+      "end_rhyme": 0.0271,
+      "multi_rhyme": 0.0312,
+      "lines": 15.9667,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8475,
+      "distinct_3": 0.9851,
+      "samples": 30
+    },
+    "rhymelm-v2": {
+      "cliche_4gram": 0.0272,
+      "cross_model_sim": 0.0009,
+      "end_rhyme": 0.0319,
+      "multi_rhyme": 0.0294,
+      "lines": 15.6667,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8492,
+      "distinct_3": 0.9867,
+      "samples": 30
+    },
+    "rhymelm-v3-dpo": {
+      "cliche_4gram": 0.0261,
+      "cross_model_sim": 0.0007,
+      "end_rhyme": 0.0415,
+      "multi_rhyme": 0.0299,
+      "lines": 15.6333,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8811,
+      "distinct_3": 0.9923,
+      "samples": 30
+    },
+    "rhymelm-v3-guided": {
+      "cliche_4gram": 0.0305,
+      "cross_model_sim": 0.0006,
+      "end_rhyme": 0.0771,
+      "multi_rhyme": 0.0875,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.8152,
+      "distinct_3": 0.9694,
+      "samples": 30
+    },
+    "rhymelm-v3-guided32": {
+      "cliche_4gram": 0.0313,
+      "cross_model_sim": 0.0014,
+      "end_rhyme": 0.1583,
+      "multi_rhyme": 0.1875,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.803,
+      "distinct_3": 0.9708,
+      "samples": 30
+    },
+    "slim-v1-base": {
+      "cliche_4gram": 0.0227,
+      "cross_model_sim": 0.001,
+      "end_rhyme": 0.3004,
+      "multi_rhyme": 0.156,
+      "lines": 16.0667,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.688,
+      "distinct_3": 0.9186,
+      "samples": 30
+    },
+    "slim-v1-sft": {
+      "cliche_4gram": 0.0301,
+      "cross_model_sim": 0.001,
+      "end_rhyme": 0.1829,
+      "multi_rhyme": 0.0968,
+      "lines": 16.7333,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.7041,
+      "distinct_3": 0.9379,
+      "samples": 30
+    },
+    "slim-v1": {
+      "cliche_4gram": 0.0166,
+      "cross_model_sim": 0.0012,
+      "end_rhyme": 0.5,
+      "multi_rhyme": 0.2875,
+      "lines": 16.0,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.7362,
+      "distinct_3": 0.9365,
+      "samples": 30
+    },
+    "slim-v2": {
+      "cliche_4gram": 0.0139,
+      "cross_model_sim": 0.0009,
+      "end_rhyme": 0.2565,
+      "multi_rhyme": 0.1217,
+      "lines": 16.0333,
+      "copy_8gram": 0.0,
+      "copy_span_max": 0,
+      "distinct_2": 0.7469,
+      "distinct_3": 0.9421,
+      "samples": 30
+    }
+  },
+  "leaks": [],
+  "prompts": 30,
+  "reference": {
+    "cliche_4gram": 0.0176,
+    "end_rhyme": 0.2021,
+    "multi_rhyme": 0.2807,
+    "distinct_3": 0.9475,
+    "words_per_line_median": 6,
+    "docs": 15,
+    "name": "rob-heldout"
+  }
+}
